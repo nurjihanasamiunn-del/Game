@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#13191e">
+  <meta name="description" content="GA Service Battle of Excel, game arcade aksi dengan enam karakter dan tiga misi evakuasi.">
+  <title>GA Service · Battle of Excel</title>
+  <link rel="icon" type="image/png" href="./assets/props/gear1.png">
+  <link rel="stylesheet" href="./arcade.css">
+  <script type="module" src="./js/arcade.js"></script>
+</head>
+<body>
+  <main class="arcade" id="arcade">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">GA</span>
+        <div><span class="brand-team">GA SERVICE</span><h1>Battle of Excel</h1></div>
+      </div>
+      <div class="system-buttons">
+        <button type="button" id="sound-button" class="toolbar-button" aria-pressed="true">Suara nyala</button>
+        <button type="button" id="pause-button" class="toolbar-button" disabled>Jeda</button>
+        <button type="button" id="fullscreen-button" class="toolbar-button" aria-label="Layar penuh" title="Layar penuh"><span aria-hidden="true" class="fullscreen-icon"></span></button>
+      </div>
+    </header>
+
+    <div class="cabinet">
+      <div class="game-hud" id="hud" hidden>
+        <div class="vital"><span class="hud-label" id="player-label"></span><div class="health" id="health" role="img" aria-label="Energi pemain"></div></div>
+        <div class="hud-item"><span class="hud-label" id="weapon-label">Pulsa</span><strong id="ammo-label">∞</strong><span class="hud-label minor-label">Bom</span><strong id="bomb-label">3</strong></div>
+        <div class="hud-item hud-targets"><span class="hud-label">Tim</span><strong id="rescue-label">0/2</strong><span class="hud-label minor-label">Panel</span><strong id="relay-label">0/1</strong></div>
+        <div class="hud-score"><span class="hud-label">Skor</span><strong id="score-label">000000</strong></div>
+      </div>
+
+      <section class="screen" id="screen" aria-label="Lapangan permainan" data-mode="loading">
+        <canvas id="game" width="640" height="360" tabindex="0" aria-label="Game Battle of Excel"></canvas>
+        <div id="boss-hud" class="boss-hud" hidden>
+          <span>WALI-07</span>
+          <div id="boss-energy" role="progressbar" aria-label="Energi WALI-07" aria-valuemin="0" aria-valuemax="28" aria-valuenow="28"><i></i></div>
+        </div>
+
+        <div class="load-screen overlay" id="loading" role="status">Memuat arcade…</div>
+
+        <section class="lobby overlay" id="lobby" aria-labelledby="roster-title" hidden>
+          <div class="menu-card">
+            <div class="menu-heading">
+              <div>
+                <p class="section-kicker">TIM EVAKUASI</p>
+                <h2 id="roster-title">Pilih karakter</h2>
+              </div>
+              <div class="record">Rekor <strong id="record-label">000000</strong></div>
+            </div>
+            <div class="roster" id="roster" aria-label="Pilihan karakter"></div>
+            <div class="deploy-bar">
+              <div class="mission-select">
+                <label for="mission">Pilih misi</label>
+                <select id="mission"></select>
+                <p id="mission-help"></p>
+              </div>
+              <button type="button" id="start-button" class="action-button">Mulai misi <span aria-hidden="true">▶</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="result overlay" id="result" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+          <div class="result-card">
+            <p class="section-kicker" id="result-kicker"></p>
+            <h2 id="result-title"></h2>
+            <p id="result-message"></p>
+            <div class="result-actions">
+              <button type="button" class="action-button" id="result-primary"></button>
+              <button type="button" class="toolbar-button" id="result-menu">Pilih karakter</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <div class="mission-bar" id="mission-bar" hidden>
+        <span id="current-mission"></span><span id="feedback" role="status"></span>
+      </div>
+    </div>
+
+    <div class="touch" id="touch-controls" hidden aria-label="Kontrol layar sentuh">
+      <div class="touch-move">
+        <button type="button" data-input="left" aria-label="Kiri">←</button>
+        <button type="button" data-input="right" aria-label="Kanan">→</button>
+        <button type="button" data-input="up" aria-label="Bidik atas">↑</button>
+        <button type="button" data-input="down" aria-label="Menunduk atau bidik bawah">↓</button>
+      </div>
+      <div class="touch-actions">
+        <button type="button" data-input="jump">Lompat</button>
+        <button type="button" data-input="fire" class="touch-fire">Tembak</button>
+        <button type="button" data-input="strike">Pukul</button>
+        <button type="button" data-input="help" class="touch-help">Aksi</button>
+        <button type="button" data-input="bomb">Bom</button>
+        <button type="button" data-input="equip">Ganti</button>
+      </div>
+    </div>
+
+    <footer class="controls" aria-label="Tombol keyboard">
+      <span><kbd>←</kbd><kbd>→</kbd> Gerak</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> Bidik / tunduk</span>
+      <span><kbd>Spasi</kbd> Lompat</span>
+      <span><kbd>J</kbd> Tembak</span>
+      <span><kbd>K</kbd> Pukul</span>
+      <span><kbd>L</kbd> Bom</span>
+      <span><kbd>E</kbd> Tolong / aksi</span>
+      <span><kbd>Q</kbd> Ganti senjata</span>
+      <span><kbd>Esc</kbd> Jeda</span>
+    </footer>
+    <noscript>Aktifkan JavaScript untuk memainkan Battle of Excel.</noscript>
+  </main>
+  <script>
+    if (location.protocol === "file:") {
+      document.getElementById("loading").textContent = "Buka game melalui GitHub Pages atau server HTTP lokal.";
+    }
+  </script>
+</body>
+</html>
